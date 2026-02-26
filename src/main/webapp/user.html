@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ProRent</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel='stylesheet' href="CSS/login.css" />
+<link rel='stylesheet' href='CSS/nav.css' />
+<link rel='stylesheet' href='CSS/amin.css' />
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+		<div class="container">
+
+
+			<a class="navbar-brand" href="#"> <img src="Images/logo.png"
+				style="height: 49px; width: auto;" />
+			</a>
+
+			<!-- Toggle button (mobile) -->
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<!-- Menu -->
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav mx-auto">
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="main">Home</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="about">About</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="#">Carriers</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="contact">Contact</a></li>
+				</ul>
+
+				<!-- Buttons -->
+				<div class="user-menu-wrapper">
+					<span class="text-white user-icon" onclick="toggleUserMenu()">
+						<i class="fa-regular fa-user fa-2x"></i>
+					</span>
+
+					<!-- DROPDOWN -->
+					<div id="userDropdown" class="user-dropdown">
+						<a href="updateProfile"> <i class="fa-solid fa-user-pen me-2"></i>
+							Update Profile
+						</a> <a href="changePassword"> <i class="fa-solid fa-key me-2"></i>
+							Manage Password
+						</a>
+						<hr>
+						<a href="main" class="logout"> <i
+							class="fa-solid fa-right-from-bracket me-2"></i> Logout
+						</a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</nav>
+
+	<!-- ================= PROPERTY SEARCH SECTION ================= -->
+	<section class="container my-5">
+
+		<!-- SEARCH BOX -->
+		<div class="search-box shadow p-4 rounded bg-white">
+
+			<div class="row g-3 align-items-center">
+
+				<!-- CITY -->
+				<div class="col-md-3">
+					<select id="city" class="form-select" onchange="loadLocations()">
+						<option value="">Select City</option>
+					</select>
+				</div>
+
+				<!-- LOCATION -->
+				<div class="col-md-3">
+					<select id="location" class="form-select">
+						<option value="">Select Location</option>
+					</select>
+				</div>
+
+				<!-- CATEGORY -->
+				<div class="col-md-3">
+					<select id="category" class="form-select">
+						<option value="">Select Category</option>
+					</select>
+				</div>
+				<!-- PROPERTY -->
+				<select id="propSelect" class="form-control mb-3"
+					onchange="loadOwnerDetails()">
+					<option value="">-- Select Property --</option>
+				</select>
+
+				<!-- OWNER DETAILS -->
+				<div id="ownerBox" class="alert alert-light border d-none">
+					<h6 class="text-danger">Owner Details</h6>
+					<p>
+						<b>Name:</b> <span id="ownerName"></span>
+					</p>
+					<p>
+						<b>Email:</b> <span id="ownerEmail"></span>
+					</p>
+					<p>
+						<b>Contact:</b> <span id="ownerContact"></span>
+					</p>
+				</div>
+
+
+				<!-- SEARCH BUTTON -->
+				<div class="col-md-3">
+					<button class="btn btn-danger w-100" onclick="searchProperty()">
+						<i class="fa fa-search me-1"></i> Search
+					</button>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- RESULTS -->
+		<div id="result" class="mt-4"></div>
+
+	</section>
+
+	<script type="text/javascript" src='JS/nav.js'></script>
+</body>
+</html>

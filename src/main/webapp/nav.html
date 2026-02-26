@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ProRent</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+<link rel='stylesheet' href='CSS/nav.css' />
+<link rel='stylesheet' href="CSS/login.css" />
+<style>
+.navbar {
+	background: linear-gradient(135deg, #0b1220, #111827);
+}
+
+.navbar-brand {
+	font-size: 28px;
+	font-weight: 600;
+	letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+		<div class="container">
+
+
+			<a class="navbar-brand" href="#"> <img src="Images/logo.png"
+				style="height: 49px; width: auto;" />
+			</a>
+
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav mx-auto">
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="main">Home</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="about">About</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="#">Carriers</a></li>
+					<li class="nav-item mx-4"><a class="nav-link active fs-5"
+						href="contact">Contact</a></li>
+				</ul>
+
+				<div class="d-flex">
+					<button type="button" onclick="openLogin()"
+						class="btn btn-outline-light">Login</button>
+					<button type="button" onclick="openSignup()" class="btn signup-btn">Sign
+						up</button>
+
+
+				</div>
+
+			</div>
+		</div>
+	</nav>
+	<div id="loginModal" class="login-modal" style="display: none;">
+		<div class="login-box">
+			<h4 class="text-center mb-3">Login</h4>
+
+			<form id="loginForm" action="finalLogin">
+				<div class="mb-3">
+					<label>Username</label> <input type="text" name="username"
+						class="form-control" id="usern" required>
+				</div>
+
+				<div class="mb-3">
+					<label>Password</label> <input type="password" name="password"
+						class="form-control" id="passn" required>
+				</div>
+
+				<button type="submit" class="btn btn-primary w-100">Login</button>
+
+
+				<p id="loginMsg" class="text-danger text-center mt-2"></p>
+
+				<div class="text-center mt-2">
+				New User ?
+					<a href="#" class="text-decoration-none"
+						onclick="closeLogin(); openSignup(); return false;"> Register
+					</a>
+
+				</div>
+				<div class="text-center mt-2">
+			
+					<a href="main" class="text-decoration-none"
+						> Back to Home
+					</a>
+
+				</div>
+			</form>
+
+			<button class="close-btn" onclick="closeLogin()">✕</button>
+		</div>
+	</div>
+<div id="signupModal" class="login-modal" style="display:none;">
+    <div class="login-box">
+        <h4 class="text-center mb-3">Sign Up</h4>
+
+        <form id="signupForm" >
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Contact</label>
+                <input type="text" name="contact" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100">
+                Create Account
+            </button>
+        </form>
+
+        <button class="close-btn" onclick="closeSignup()">✕</button>
+    </div>
+</div>
+
+
+	<script type="text/javascript" src='JS/nav.js'></script>
+
+</body>
+</html>
